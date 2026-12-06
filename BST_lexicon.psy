@@ -1,0 +1,114 @@
+class Node:
+    def __init__(self, entry, frequency, pos):
+        self.entry = entry
+        self.records = [(frequency, pos)]
+        self.left = None
+        self.right = None
+
+
+class LexiconBST:
+    def __init__(self):
+        self.root = None
+
+    def insert(self, entry, frequency, pos):
+        self.root = self._insert(
+            self.root, entry, frequency, pos
+        )
+
+    def _insert(self, node, entry, frequency, pos):
+        if node is None:
+            return Node(entry, frequency, pos)
+
+        if entry < node.entry:
+            node.left = self._insert(
+                node.left, entry, frequency, pos
+            )
+
+        elif entry > node.entry:
+            node.right = self._insert(
+                node.right, entry, frequency, pos
+            )
+
+        else:
+            node.records.append((frequency, pos))
+
+        return node
+
+    def search(self, entry):
+        current = self.root
+
+        while current is not None:
+            if entry == current.entry:
+                return current
+
+            elif entry < current.entry:
+                current = current.left
+
+            else:
+                current = current.right
+
+        return None
+
+    def print_lexicon(self):
+        self._inorder(self.root)
+
+    def _inorder(self, node):
+        if node is not None:
+            self._inorder(node.left)
+
+            for frequency, pos in node.records:
+                print(node.entry, frequency, pos)
+
+            self._inorder(node.right)
+
+
+if __name__ == "__main__":
+    tree = LexiconBST()
+
+    data = [
+        ('a', 2380456, 'AT'),
+        ('abandon', 151, 'NN'),
+        ('abandon', 151, 'VB'),
+        ('abbreviate', 214, 'VB'),
+        ('abbreviation', 464, 'NN'),
+        ('aberration', 1043, 'NN'),
+        ('ability', 5725, 'NN'),
+        ('able', 5766, 'JJ'),
+        ('abnormal', 451, 'JJ'),
+        ('abnormality', 216, 'NN'),
+        ('abort', 274, 'NN'),
+        ('abort', 274, 'VB'),
+        ('about', 153361, 'IN'),
+        ('about', 153361, 'RB'),
+        ('above', 54731, 'IN'),
+        ('abrasion', 1038, 'NN'),
+        ('abrupt', 203, 'JJ'),
+        ('absence', 2418, 'NN'),
+        ('absent', 803, 'JJ'),
+        ('absent', 803, 'VB'),
+        ('absolute', 2679, 'JJ'),
+        ('absolutely', 103, 'RB'),
+        ('absorb', 6451, 'VB'),
+        ('absorbent', 13697, 'JJ'),
+        ('absorbent', 13697, 'NN')
+    ]
+
+    for entry, frequency, pos in data:
+        tree.insert(entry, frequency, pos)
+
+    print("Lexicon:")
+    tree.print_lexicon()
+
+    print("\nSearch: abandon")
+    node = tree.search("abandon")
+
+    if node is not None:
+        for frequency, pos in node.records:
+            print(node.entry, frequency, pos)
+    else:
+        print("Not found")
+
+    print("\nSearch: apple")
+
+    if tree.search("apple") is None:
+        print("Not found")
